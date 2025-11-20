@@ -1,0 +1,14 @@
+{
+  "name": "client-audit",
+  "version": "0.1.0",
+  "description": "Harness to compare dClimate JS and Python client outputs",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "compare": "node index.js"
+  },
+  "dependencies": {
+    "@dclimate/dclimate-client-js": "file:../dclimate-client-js"
+  },
+  "packageManager": "yarn@1.22.22"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "era5-2m-temperature-point",
+    "request": {
+      "collection": "era5",
+      "dataset": "2m_temperature",
+      "variant": "finalized"
+    },
+    "selection": {
+      "point": {
+        "latitude": 40.875,
+        "longitude": -104.875
+      },
+      "timeRange": {
+        "start": "2023-01-01T00:00:00Z",
+        "end": "2023-01-02T00:00:00Z"
+      }
+    },
+    "variable": "2m_temperature",
+    "tolerance": 1e-6,
+    "precision": 6
+  }
+]
