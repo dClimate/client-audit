@@ -60,10 +60,7 @@ async def run_case(test_case: dict) -> dict:
     request = test_case.get("request", {}) or {}
     variable = test_case.get("variable") or request.get("dataset")
 
-    async with dClimateClient(
-        gateway_base_url=python_opts.get("gateway_base_url"),
-        rpc_base_url=python_opts.get("rpc_base_url"),
-    ) as client:
+    async with dClimateClient() as client:
         dataset, metadata = await client.load_dataset(
             dataset=request.get("dataset"),
             collection=request.get("collection"),

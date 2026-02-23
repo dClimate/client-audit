@@ -3,7 +3,7 @@
     "name": "era5-2m-temperature-point",
     "request": {
       "collection": "era5",
-      "dataset": "2m_temperature",
+      "dataset": "temperature_2m",
       "variant": "finalized"
     },
     "selection": {
@@ -16,7 +16,7 @@
         "end": "2023-01-02T00:00:00Z"
       }
     },
-    "variable": "2m_temperature",
+    "variable": "temperature_2m",
     "tolerance": 1e-6,
     "precision": 6
   }
