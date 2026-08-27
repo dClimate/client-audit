@@ -10,5 +10,8 @@
   "dependencies": {
     "@dclimate/dclimate-client-js": "file:../dclimate-client-js"
   },
+  "resolutions": {
+    "node-datachannel": "0.33.0"
+  },
   "packageManager": "yarn@1.22.22"
 }
