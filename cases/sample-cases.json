@@ -17,6 +17,7 @@
       }
     },
     "variable": "temperature_2m",
+    "expectedCount": 25,
     "tolerance": 1e-6,
     "precision": 6
   }

@@ -54,23 +54,13 @@ export async function runJsCase(testCase) {
 
 async function extractValues(dataset, varName, precision) {
   const records = await dataset.toRecords(varName, { precision });
-  const values = [];
-
-  for (const record of records) {
-    if (typeof record[varName] === "number") {
-      values.push(record[varName]);
-      continue;
-    }
-
-    const numeric = Object.values(record).find(
-      (value) => typeof value === "number"
-    );
-    if (typeof numeric === "number") {
-      values.push(numeric);
-    }
-  }
-
-  return values;
+  // A record's other numeric fields are coordinates, not measurements.
+  return records.map(record => {
+    const value = record.value;
+    if (value === null || Number.isNaN(value)) return null;
+    if (!Number.isFinite(value)) throw new Error(`Invalid value for ${varName}`);
+    return value;
+  });
 }
 
 function sanitizeMetadata(metadata) {

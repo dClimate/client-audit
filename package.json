@@ -5,10 +5,12 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "compare": "node index.js"
+    "compare": "node contracts.js && node index.js",
+    "compare:offline": "node contracts.js"
   },
   "dependencies": {
-    "@dclimate/dclimate-client-js": "file:../dclimate-client-js"
+    "@dclimate/dclimate-client-js": "file:../dclimate-client-js",
+    "multiformats": "^13.3.1"
   },
   "resolutions": {
     "node-datachannel": "0.33.0"

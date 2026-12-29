@@ -102,7 +102,15 @@ function compareResults(jsResult, pyResult, testCase) {
   const issues = [];
 
   issues.push(...compareMetadata(jsResult.metadata, pyResult.metadata));
-  issues.push(...compareStats(jsResult.stats, pyResult.stats, tolerance));
+  if (jsResult.selectedVariable !== pyResult.selectedVariable) {
+    issues.push(`variable differs (js=${jsResult.selectedVariable}, py=${pyResult.selectedVariable})`);
+  }
+  for (const result of [jsResult, pyResult]) {
+    if (testCase.expectedCount != null && result.stats.count !== testCase.expectedCount) {
+      issues.push(`${result.origin}: expected ${testCase.expectedCount} numeric values, got ${result.stats.count}`);
+    }
+  }
+  issues.push(...compareValues(jsResult.values, pyResult.values, tolerance));
 
   return issues;
 }
@@ -122,37 +130,18 @@ function compareMetadata(jsMeta = {}, pyMeta = {}) {
   return issues;
 }
 
-function compareStats(jsStats, pyStats, tolerance) {
-  if (!jsStats || !pyStats) {
-    return ["missing stats from one of the clients"];
+function compareValues(js, py, tolerance) {
+  if (js.length !== py.length) {
+    return [`value count differs (js=${js.length}, py=${py.length})`];
   }
-
-  const issues = [];
-  if (jsStats.count !== pyStats.count) {
-    issues.push(`value count differs (js=${jsStats.count}, py=${pyStats.count})`);
-  }
-
-  for (const key of ["mean", "min", "max"]) {
-    const a = jsStats[key];
-    const b = pyStats[key];
-    if (a === null || b === null) continue;
-    if (Math.abs(a - b) > tolerance) {
-      issues.push(`${key} differs beyond tolerance (js=${a}, py=${b})`);
+  for (let i = 0; i < js.length; i++) {
+    const a = js[i], b = py[i];
+    if (a === null && b === null) continue;
+    if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(a - b) > tolerance) {
+      return [`value[${i}] differs (js=${a}, py=${b})`];
     }
   }
-
-  const sampleLen = Math.min(jsStats.sample.length, pyStats.sample.length);
-  for (let i = 0; i < sampleLen; i += 1) {
-    const a = jsStats.sample[i];
-    const b = pyStats.sample[i];
-    if (a === null || b === null) continue;
-    if (Math.abs(a - b) > tolerance) {
-      issues.push(`sample[${i}] differs beyond tolerance (js=${a}, py=${b})`);
-      break;
-    }
-  }
-
-  return issues;
+  return [];
 }
 
 function summarizeValues(values = []) {
